@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import Kok from '@/components/Kok'
 import { PROFIL } from '@/content/profil'
 import { SITE_URL } from '@/lib/site'
+import 'lenis/dist/lenis.css'
 import '../globals.css'
 
 export const metadata: Metadata = {

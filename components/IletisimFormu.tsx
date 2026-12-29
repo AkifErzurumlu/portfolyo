@@ -1,10 +1,10 @@
 'use client'
 
-import { useId, useState, type FormEvent } from 'react'
+import { useState, type CSSProperties, type FormEvent } from 'react'
 import { UI } from '@/content/ceviri'
 import { FORM_ANAHTARI, FORM_UC_NOKTASI, ILETISIM } from '@/content/profil'
 import { t, type Dil } from '@/lib/i18n'
-import stil from './IletisimFormu.module.css'
+import stil from './AnaSayfa.module.css'
 
 type Durum = 'bosta' | 'gonderiliyor' | 'basarili' | 'hata' | 'posta'
 
@@ -18,7 +18,6 @@ type Durum = 'bosta' | 'gonderiliyor' | 'basarili' | 'hata' | 'posta'
  */
 export default function IletisimFormu({ dil }: { dil: Dil }) {
   const [durum, setDurum] = useState<Durum>('bosta')
-  const kimlik = useId()
 
   const postaAc = (ad: string, eposta: string, mesaj: string) => {
     const konu = encodeURIComponent(
@@ -77,83 +76,65 @@ export default function IletisimFormu({ dil }: { dil: Dil }) {
   }
 
   return (
-    <form className={stil.form} onSubmit={gonder} noValidate={false}>
-      <div className={stil.satir}>
-        <div className={stil.alan}>
-          <label className={stil.etiket} htmlFor={`${kimlik}-ad`}>
-            {t(UI.formAd, dil)} <span className={stil.zorunlu}>*</span>
-          </label>
-          <input
-            className={stil.girdi}
-            id={`${kimlik}-ad`}
-            name="ad"
-            type="text"
-            autoComplete="name"
-            required
-            maxLength={80}
-            placeholder={t(UI.formAdIpucu, dil)}
-            disabled={durum === 'gonderiliyor'}
-          />
-        </div>
-
-        <div className={stil.alan}>
-          <label className={stil.etiket} htmlFor={`${kimlik}-eposta`}>
-            {t(UI.formEposta, dil)} <span className={stil.zorunlu}>*</span>
-          </label>
-          <input
-            className={`${stil.girdi} marka`}
-            id={`${kimlik}-eposta`}
-            name="eposta"
-            type="email"
-            autoComplete="email"
-            required
-            maxLength={120}
-            placeholder={t(UI.formEpostaIpucu, dil)}
-            disabled={durum === 'gonderiliyor'}
-          />
-        </div>
-      </div>
-
-      <div className={stil.alan}>
-        <label className={stil.etiket} htmlFor={`${kimlik}-mesaj`}>
-          {t(UI.formMesaj, dil)} <span className={stil.zorunlu}>*</span>
-        </label>
-        <textarea
-          className={stil.girdi}
-          id={`${kimlik}-mesaj`}
-          name="mesaj"
-          required
-          maxLength={2000}
-          placeholder={t(UI.formMesajIpucu, dil)}
+    <form
+      className={stil.form}
+      onSubmit={gonder}
+      data-goster
+      style={{ '--i': 3 } as CSSProperties}
+    >
+      <label htmlFor="f-ad">{t(UI.formAd, dil)}</label>
+      <input
+        id="f-ad"
+        name="ad"
+        autoComplete="name"
+        required
+        maxLength={80}
+        disabled={durum === 'gonderiliyor'}
+      />
+      <label htmlFor="f-eposta">{t(UI.formEposta, dil)}</label>
+      <input
+        id="f-eposta"
+        name="eposta"
+        type="email"
+        autoComplete="email"
+        required
+        maxLength={120}
+        disabled={durum === 'gonderiliyor'}
+      />
+      <label htmlFor="f-mesaj">{t(UI.formMesaj, dil)}</label>
+      <textarea
+        id="f-mesaj"
+        name="mesaj"
+        rows={6}
+        required
+        maxLength={2000}
+        disabled={durum === 'gonderiliyor'}
+      />
+      <input
+        className={stil.bal}
+        name="website"
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+      <div className={stil.form__alt}>
+        <button
+          className={`${stil.hap} ${stil.dolu}`}
+          type="submit"
           disabled={durum === 'gonderiliyor'}
-        />
-      </div>
-
-      <div className={stil.balKupu} aria-hidden="true">
-        <label htmlFor={`${kimlik}-website`}>Website</label>
-        <input id={`${kimlik}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
-
-      <div className={stil.eylem}>
-        <button className={stil.dugme} type="submit" disabled={durum === 'gonderiliyor'}>
-          {durum === 'gonderiliyor' ? t(UI.formGonderiliyor, dil) : t(UI.formGonder, dil)}
-          {durum !== 'gonderiliyor' && <span aria-hidden="true">→</span>}
+        >
+          {t(durum === 'gonderiliyor' ? UI.formGonderiliyor : UI.formGonder, dil)}
         </button>
-
-        <p className={stil.durum} role="status" aria-live="polite">
-          {durum === 'basarili' ? (
-            <span className={stil.durumBasarili}>{t(UI.formBasarili, dil)}</span>
-          ) : null}
-          {durum === 'posta' ? <span>{t(UI.formPostaAcildi, dil)}</span> : null}
-          {durum === 'hata' ? (
-            <span className={stil.durumHata}>
+        <span className={stil.form__durum} role="status">
+          {durum === 'basarili' && t(UI.formBasarili, dil)}
+          {durum === 'posta' && t(UI.formPostaAcildi, dil)}
+          {durum === 'hata' && (
+            <>
               {t(UI.formHata, dil)}{' '}
-              <a className="marka" href={`mailto:${ILETISIM.eposta}`}>
-                {ILETISIM.eposta}
-              </a>
-            </span>
-          ) : null}
-        </p>
+              <a href={`mailto:${ILETISIM.eposta}`}>{ILETISIM.eposta}</a>
+            </>
+          )}
+        </span>
       </div>
     </form>
   )

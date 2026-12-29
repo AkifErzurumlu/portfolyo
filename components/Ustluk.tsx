@@ -1,67 +1,58 @@
 'use client'
-import { usePathname } from 'next/navigation'
-import { anaSayfaYolu, type Dil } from '@/lib/i18n'
-import Brand from './Brand'
+
+import { useEffect, useRef } from 'react'
+import { ERZ_PATH, ERZ_VIEW_BOX } from '@/lib/brand'
+import { anaSayfaYolu, digerDil, projeYolu, type Dil } from '@/lib/i18n'
 import stil from './Ustluk.module.css'
-export default function Ustluk({ dil }: { dil: Dil }) {
-  const pathname = usePathname() || anaSayfaYolu(dil)
-  const home = anaSayfaYolu(dil)
-  const slug = pathname.split('/').filter(Boolean).at(-1)
-  const project =
-    pathname.includes('/projeler/') || pathname.includes('/projects/')
-  const alternate = project
-    ? (dil === 'tr' ? '/en/projects/' : '/projeler/') + slug + '/'
-    : anaSayfaYolu(dil === 'tr' ? 'en' : 'tr')
+
+/** `slug` verilirse proje detayının, verilmezse ana sayfanın üst çubuğu. */
+export default function Ustluk({ dil, slug }: { dil: Dil; slug?: string }) {
+  const saat = useRef<HTMLSpanElement>(null)
+  const tr = dil === 'tr'
+  const karsi = digerDil(dil)
+  const kok = slug ? anaSayfaYolu(dil) : ''
+
+  useEffect(() => {
+    const yaz = () => {
+      if (!saat.current) return
+      saat.current.textContent = new Intl.DateTimeFormat('tr-TR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZone: 'Europe/Istanbul',
+      }).format(new Date())
+    }
+    yaz()
+    const sayac = setInterval(yaz, 20000)
+    return () => clearInterval(sayac)
+  }, [])
+
   return (
-    <header className={stil.ustluk}>
-      <div className={`kabuk ${stil.ic}`}>
+    <header className={slug ? stil.ust : `${stil.ust} ${stil.ana}`}>
+      <a
+        href={kok || '#ust'}
+        aria-label={slug ? (tr ? 'Ana sayfa' : 'Home') : tr ? 'Başa dön' : 'Back to top'}
+      >
+        <svg width="58" height="22" viewBox={ERZ_VIEW_BOX} fill="currentColor" aria-hidden="true">
+          <path d={ERZ_PATH} />
+        </svg>
+      </a>
+      {!slug && (
+        <span className={stil.saat} aria-hidden="true">
+          İstanbul <span ref={saat}>--:--</span>
+        </span>
+      )}
+      <nav>
+        <a href={`${kok}#isler`}>{tr ? 'Projeler' : 'Projects'}</a>
+        {!slug && <a href="#yol">{tr ? 'Yol' : 'Path'}</a>}
+        <a href={`${kok}#iletisim`}>{tr ? 'İletişim' : 'Contact'}</a>
         <a
-          href={home}
-          aria-label={
-            dil === 'tr'
-              ? 'Emin Akif Erzurumlu ana sayfa'
-              : 'Emin Akif Erzurumlu home'
-          }
+          href={slug ? projeYolu(slug, karsi) : anaSayfaYolu(karsi)}
+          lang={karsi}
+          hrefLang={karsi}
         >
-          <Brand />
+          {karsi.toUpperCase()}
         </a>
-        <div className={stil.sag}>
-          <nav
-            className={stil.gezinme}
-            aria-label={dil === 'tr' ? 'Ana menü' : 'Main navigation'}
-          >
-            <a href={home + '#calismalar'}>
-              {dil === 'tr' ? 'Çalışmalar' : 'Work'}
-            </a>
-            <a href={home + '#hakkimda'}>
-              {dil === 'tr' ? 'Hakkımda' : 'About'}
-            </a>
-            <a href={home + '#iletisim'}>
-              {dil === 'tr' ? 'İletişim' : 'Contact'}
-            </a>
-          </nav>
-          <div
-            className={stil.diller}
-            aria-label={dil === 'tr' ? 'Site dili' : 'Site language'}
-          >
-            {dil === 'tr' ? (
-              <span aria-current="true">TR</span>
-            ) : (
-              <a href={alternate} lang="tr" aria-label="Türkçeye geç">
-                TR
-              </a>
-            )}
-            <span className={stil.ayrac}>/</span>
-            {dil === 'en' ? (
-              <span aria-current="true">EN</span>
-            ) : (
-              <a href={alternate} lang="en" aria-label="Switch to English">
-                EN
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
+      </nav>
     </header>
   )
 }

@@ -3,9 +3,11 @@ import type { Metin, MetinListesi } from '@/lib/i18n'
 export type Proje = {
   slug: string
   ad: string
+  /** İngilizce sayfadaki ad; yoksa `ad` kullanılır. */
+  adEn?: string
   yil: string
   /** Kenar notu — monospace, iki satırı geçmemeli. Dürüstlük çıpası taşır. */
-  kenarNotu: Metin
+  kenarNotu?: Metin
   tur: Metin
   rol: Metin
   /** Kart özeti: bir ya da iki cümle. */
@@ -130,10 +132,60 @@ export const PROJELER: readonly Proje[] = [
     },
     stack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'ASP.NET Core 9', 'PostgreSQL 16', 'Docker', 'GitHub Actions'],
   },
+  {
+    slug: 'riskradar',
+    ad: 'RiskRadar',
+    yil: '2026',
+    oneCikan: true,
+    tur: {
+      tr: 'Veri madenciliği · 3 kişilik ekip',
+      en: 'Data mining · team of three',
+    },
+    rol: {
+      tr: 'Veri analizi, model karşılaştırması ve hata analizi',
+      en: 'Data analysis, model comparison and error analysis',
+    },
+    ozet: {
+      tr: 'Depremde hangi binanın ağır hasar göreceğini, binaların kayıtlı özelliklerinden tahmin eden makine öğrenmesi projesi.',
+      en: 'A machine learning project that predicts which buildings will be badly damaged in an earthquake from what is on record about them.',
+    },
+    problem: {
+      tr: 'Deprem sonrası ekipler hangi binaya önce gideceğine karar verirken elinde çoğu zaman yalnız binaların kayıtlı özellikleri olur: yaşı, kat sayısı, taşıyıcı sistemi, zemini. Soru şu: bu bilgilerle ağır hasarı önceden ne kadar iyi ayırt edebiliriz?',
+      en: 'After an earthquake, teams deciding which building to reach first often have only what is on record: age, number of floors, structural system, ground. The question: how well can that information pick out severe damage in advance?',
+    },
+    yaklasim: {
+      tr: [
+        '260.601 binalık veride önce veriyi analiz ettim: sınıf dengesizliğini, eksik ve tutarsız alanları çıkardım.',
+        'Modelleri aynı koşullarda, çapraz doğrulamayla karşılaştırdım; Python, pandas ve scikit-learn kullandım.',
+        'L1 düzenlileştirmesiyle öznitelik sayısını 69’dan ortalama 22’ye indirdim; ROC-AUC kaybı yalnızca 0,001 oldu.',
+        'Kazanan modelin hatalarını tek tek inceledim: hangi bina tiplerinde yanıldığını raporladım.',
+      ],
+      en: [
+        'I started with the data for 260,601 buildings: class imbalance, missing and inconsistent fields.',
+        'I compared models under the same conditions with cross-validation, using Python, pandas and scikit-learn.',
+        'With L1 regularisation I cut the features from 69 to 22 on average; ROC-AUC dropped by only 0.001.',
+        'I went through the winning model’s errors one by one and reported which building types it got wrong.',
+      ],
+    },
+    benimIsim: {
+      tr: 'Üç kişilik ekipte veri analizi, model karşılaştırması ve hata analizi bendeydi.',
+      en: 'In a team of three I owned the data analysis, the model comparison and the error analysis.',
+    },
+    sonuc: {
+      tr: 'Random Forest, çapraz doğrulamada 0,866 ROC-AUC verdi.',
+      en: 'Random Forest reached 0.866 ROC-AUC in cross-validation.',
+    },
+    ogrenilen: {
+      tr: 'Öznitelik sayısını üçte birine indirmek skoru neredeyse hiç düşürmedi. Daha çok veri sütunu her zaman daha iyi model demek değil; neyin işe yaradığını ölçmek gerekiyor.',
+      en: 'Cutting the features to a third barely moved the score. More columns do not always make a better model; you have to measure what actually helps.',
+    },
+    stack: ['Python', 'pandas', 'scikit-learn', 'Random Forest'],
+  },
 
   {
     slug: 'sismik-analiz',
     ad: 'Sismik Analiz',
+    adEn: 'Seismic Analysis',
     yil: '2025',
     oneCikan: true,
     kenarNotu: {
@@ -176,6 +228,60 @@ export const PROJELER: readonly Proje[] = [
     },
     stack: ['Python', 'PyTorch', 'Jupyter', 'Bi-LSTM', 'Attention'],
     repo: 'https://github.com/AkifErzurumlu/seismic-analysis',
+  },
+
+  {
+    slug: 'sifre-kasam',
+    ad: 'Şifre Kasam',
+    adEn: 'Password Vault',
+    yil: '2026',
+    oneCikan: false,
+    kenarNotu: {
+      tr: 'Argon2id + AES-GCM\nşifreli kasa',
+      en: 'Argon2id + AES-GCM\nencrypted vault',
+    },
+    tur: { tr: 'Bireysel', en: 'Solo' },
+    rol: { tr: 'Mobil geliştirme', en: 'Mobile development' },
+    ozet: {
+      tr: 'Flutter ile çok kullanıcılı yerel şifre yöneticisi. Kayıtlar cihazda AES-256-GCM ile şifreli; anahtar ana paroladan Argon2id ile türetiliyor.',
+      en: 'A multi-user local password manager in Flutter. Records are encrypted on-device with AES-256-GCM, under a key derived from the master password with Argon2id.',
+    },
+    problem: {
+      tr: 'Şifre yöneticilerinin çoğu bulut tabanlı. Tek cihazda kalan, internet bağlantısı gerektirmeyen ve aynı telefonu paylaşan birden fazla kişiyi destekleyen bir kasa yazmak istedim.',
+      en: 'Most password managers are cloud-based. I wanted a vault that stays on one device, needs no internet connection and supports several people sharing the same phone.',
+    },
+    yaklasim: {
+      tr: [
+        'Kasa anahtarı ana paroladan Argon2id ile türetiliyor (19 MiB, 2 tur). Her kullanıcının kendi rastgele tuzu var, yani aynı parolayı kullanan iki kişi aynı anahtarı üretmiyor.',
+        'Kayıtlar AES-256-GCM ile şifreleniyor. Her yazmada yeni nonce üretiliyor, böylece iki hesabın şifresinin aynı olduğu bilgisi bile sızmıyor.',
+        'Parola hiç saklanmıyor, hash’i de saklanmıyor: doğrulama, anahtarla şifrelenmiş sabit bir işaretin çözülüp çözülemediğine bakılarak yapılıyor.',
+        'Düz metin saklayan eski sürümden gelen kayıtlar için tek transaction içinde çalışan bir göç yazdım — veri kaybı olmadan şifreleniyor.',
+      ],
+      en: [
+        'The vault key is derived from the master password with Argon2id (19 MiB, 2 passes). Every user gets their own random salt, so two people with the same password never share a key.',
+        'Records are encrypted with AES-256-GCM. A fresh nonce per write means even the fact that two accounts share a password does not leak.',
+        'The password is never stored, and neither is a hash of it: login works by checking whether a fixed marker encrypted under the key can be decrypted.',
+        'For records coming from the old plain-text version I wrote a migration that runs in a single transaction — nothing is lost.',
+      ],
+    },
+    benimIsim: {
+      tr: 'Bireysel proje, tamamı bana ait.',
+      en: 'A solo project, entirely mine.',
+    },
+    sonuc: {
+      tr: 'Kasa artık şifreli. Şifreleme katmanı testli: şifrele-çöz turu, nonce rastgeleliği, yanlış parola reddi, kurcalama tespiti ve anahtar türetme maliyetinin ölçümü. Uygulama tamamen çevrimdışı.',
+      en: 'The vault is encrypted now, and the crypto layer is covered by tests: round-trip, nonce randomness, wrong-password rejection, tamper detection and a measurement of key-derivation cost. The app is still fully offline.',
+    },
+    ogrenilen: {
+      tr: 'Şifrelemeyi eklerken asıl dersi beklemediğim yerde aldım: uygulamada 4 haneli PIN vardı ve anahtarı ondan türetmek şifrelemeyi göstermelik yapacaktı. Kendi cihazımda ölçtüm — Argon2id tek türetmede ~220 ms sürüyor, yani 10.000 olasılığın tamamı 37 dakikada taranıyor. Anahtarın gücü KDF’ten değil parolanın entropisinden geliyormuş; KDF yalnızca çarpanı sağlıyor. PIN’i kaldırıp ana parolaya geçtim ve bu ölçümü kıran bir test bıraktım.',
+      en: 'The real lesson came from an unexpected place. The app used a 4-digit PIN, and deriving the key from it would have made the encryption theatre. I measured it on my own machine: one Argon2id derivation takes ~220 ms, so all 10,000 possibilities fall in 37 minutes. A key’s strength comes from the password’s entropy, not from the KDF — the KDF only supplies the multiplier. I dropped the PIN for a master password and left a test that fails if that measured cost ever regresses.',
+    },
+    kisit: {
+      tr: 'Şifreleme eklendi ama güvenlik yüzeyi bundan ibaret değil. Kasa anahtarı işletim sisteminin güvenli deposunda (Keystore / Keychain) değil, yalnızca süreç belleğinde tutuluyor. Kopyalanan şifre panoda süresiz kalıyor, ekran görüntüsü engellenmiyor ve uygulama arka plana alınınca kasa kendiliğinden kilitlenmiyor. Hepsi README’de madde madde yazılı.',
+      en: 'Encryption is in, but that is not the whole security surface. The vault key lives only in process memory, not in the OS keystore. A copied password stays on the clipboard indefinitely, screenshots are not blocked, and the vault does not auto-lock when the app goes to the background. All of it is listed in the README.',
+    },
+    stack: ['Flutter', 'Dart', 'SQLite', 'sqflite', 'Argon2id', 'AES-256-GCM'],
+    repo: 'https://github.com/AkifErzurumlu/sifre-kasam',
   },
 
   {
@@ -235,6 +341,7 @@ export const PROJELER: readonly Proje[] = [
   {
     slug: 'web-kutuphane',
     ad: 'Web Kütüphane',
+    adEn: 'Web Library',
     yil: '2025',
     oneCikan: false,
     kenarNotu: {
@@ -278,59 +385,6 @@ export const PROJELER: readonly Proje[] = [
     stack: ['Node.js', 'Express', 'EJS', 'MongoDB', 'Mongoose', 'bcrypt'],
     repo: 'https://github.com/AkifErzurumlu/library-app',
   },
-
-  {
-    slug: 'sifre-kasam',
-    ad: 'Şifre Kasam',
-    yil: '2026',
-    oneCikan: false,
-    kenarNotu: {
-      tr: 'Argon2id + AES-GCM\nşifreli kasa',
-      en: 'Argon2id + AES-GCM\nencrypted vault',
-    },
-    tur: { tr: 'Bireysel', en: 'Solo' },
-    rol: { tr: 'Mobil geliştirme', en: 'Mobile development' },
-    ozet: {
-      tr: 'Flutter ile çok kullanıcılı yerel şifre yöneticisi. Kayıtlar cihazda AES-256-GCM ile şifreli; anahtar ana paroladan Argon2id ile türetiliyor.',
-      en: 'A multi-user local password manager in Flutter. Records are encrypted on-device with AES-256-GCM, under a key derived from the master password with Argon2id.',
-    },
-    problem: {
-      tr: 'Şifre yöneticilerinin çoğu bulut tabanlı. Tek cihazda kalan, internet bağlantısı gerektirmeyen ve aynı telefonu paylaşan birden fazla kişiyi destekleyen bir kasa yazmak istedim.',
-      en: 'Most password managers are cloud-based. I wanted a vault that stays on one device, needs no internet connection and supports several people sharing the same phone.',
-    },
-    yaklasim: {
-      tr: [
-        'Kasa anahtarı ana paroladan Argon2id ile türetiliyor (19 MiB, 2 tur). Her kullanıcının kendi rastgele tuzu var, yani aynı parolayı kullanan iki kişi aynı anahtarı üretmiyor.',
-        'Kayıtlar AES-256-GCM ile şifreleniyor. Her yazmada yeni nonce üretiliyor, böylece iki hesabın şifresinin aynı olduğu bilgisi bile sızmıyor.',
-        'Parola hiç saklanmıyor, hash’i de saklanmıyor: doğrulama, anahtarla şifrelenmiş sabit bir işaretin çözülüp çözülemediğine bakılarak yapılıyor.',
-        'Düz metin saklayan eski sürümden gelen kayıtlar için tek transaction içinde çalışan bir göç yazdım — veri kaybı olmadan şifreleniyor.',
-      ],
-      en: [
-        'The vault key is derived from the master password with Argon2id (19 MiB, 2 passes). Every user gets their own random salt, so two people with the same password never share a key.',
-        'Records are encrypted with AES-256-GCM. A fresh nonce per write means even the fact that two accounts share a password does not leak.',
-        'The password is never stored, and neither is a hash of it: login works by checking whether a fixed marker encrypted under the key can be decrypted.',
-        'For records coming from the old plain-text version I wrote a migration that runs in a single transaction — nothing is lost.',
-      ],
-    },
-    benimIsim: {
-      tr: 'Bireysel proje, tamamı bana ait.',
-      en: 'A solo project, entirely mine.',
-    },
-    sonuc: {
-      tr: 'Kasa artık şifreli. Şifreleme katmanı testli: şifrele-çöz turu, nonce rastgeleliği, yanlış parola reddi, kurcalama tespiti ve anahtar türetme maliyetinin ölçümü. Uygulama tamamen çevrimdışı.',
-      en: 'The vault is encrypted now, and the crypto layer is covered by tests: round-trip, nonce randomness, wrong-password rejection, tamper detection and a measurement of key-derivation cost. The app is still fully offline.',
-    },
-    ogrenilen: {
-      tr: 'Şifrelemeyi eklerken asıl dersi beklemediğim yerde aldım: uygulamada 4 haneli PIN vardı ve anahtarı ondan türetmek şifrelemeyi göstermelik yapacaktı. Kendi cihazımda ölçtüm — Argon2id tek türetmede ~220 ms sürüyor, yani 10.000 olasılığın tamamı 37 dakikada taranıyor. Anahtarın gücü KDF’ten değil parolanın entropisinden geliyormuş; KDF yalnızca çarpanı sağlıyor. PIN’i kaldırıp ana parolaya geçtim ve bu ölçümü kıran bir test bıraktım.',
-      en: 'The real lesson came from an unexpected place. The app used a 4-digit PIN, and deriving the key from it would have made the encryption theatre. I measured it on my own machine: one Argon2id derivation takes ~220 ms, so all 10,000 possibilities fall in 37 minutes. A key’s strength comes from the password’s entropy, not from the KDF — the KDF only supplies the multiplier. I dropped the PIN for a master password and left a test that fails if that measured cost ever regresses.',
-    },
-    kisit: {
-      tr: 'Şifreleme eklendi ama güvenlik yüzeyi bundan ibaret değil. Kasa anahtarı işletim sisteminin güvenli deposunda (Keystore / Keychain) değil, yalnızca süreç belleğinde tutuluyor. Kopyalanan şifre panoda süresiz kalıyor, ekran görüntüsü engellenmiyor ve uygulama arka plana alınınca kasa kendiliğinden kilitlenmiyor. Hepsi README’de madde madde yazılı.',
-      en: 'Encryption is in, but that is not the whole security surface. The vault key lives only in process memory, not in the OS keystore. A copied password stays on the clipboard indefinitely, screenshots are not blocked, and the vault does not auto-lock when the app goes to the background. All of it is listed in the README.',
-    },
-    stack: ['Flutter', 'Dart', 'SQLite', 'sqflite', 'Argon2id', 'AES-256-GCM'],
-    repo: 'https://github.com/AkifErzurumlu/sifre-kasam',
-  },
 ]
 
 export const ARSIV: readonly { ad: Metin; stack: string }[] = [
@@ -350,4 +404,10 @@ export const ARSIV: readonly { ad: Metin; stack: string }[] = [
 
 export function projeBul(slug: string): Proje | undefined {
   return PROJELER.find((p) => p.slug === slug)
+}
+
+/** Detay sayfasının sonunda gösterilen proje; son projeden sonra başa döner. */
+export function siradakiProje(slug: string): Proje {
+  const i = PROJELER.findIndex((p) => p.slug === slug)
+  return PROJELER[(i + 1) % PROJELER.length]!
 }

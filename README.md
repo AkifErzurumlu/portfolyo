@@ -7,10 +7,9 @@ portfolyo sitesi. Türkçe ve İngilizce, saf statik.
 
 Next.js 15 (App Router) · TypeScript · CSS Modules · `output: 'export'`
 
-Onaylanan portfolyo mockup’larını izleyen açık gri, kobalt mavisi ve lacivert
-tasarım; Manrope tipografisi, EA monogramı ve HTML/CSS ürün önizlemeleri kullanır.
-Çıktı tamamen statiktir. Proje metinleri, bağlantılar ve önizlemeler iki dillidir.
-Karnova önizlemesindeki YKS/LGS düğmeleri dersleri ve içerik önerilerini değiştirir.
+Koyu zeminli, kaydırdıkça ilerleyen tek sayfalık bir anlatım ve yedi proje detayı.
+Yazı tipleri `next/font` ile kendi sunucumuzdan gelir; tek ek bağımlılık yumuşak
+kaydırma için Lenis'tir. Çıktı tamamen statiktir ve iki dillidir.
 
 ## Çalıştırma
 
@@ -28,11 +27,12 @@ npm run verify:design
 app/
   (tr)/            Türkçe kök layout ve rotalar        →  /  ·  /projeler/[slug]
   (en)/            İngilizce kök layout ve rotalar     →  /en · /en/projects/[slug]
-  globals.css      Tasarım token'ları, ortak açık tema
-  fonts.ts         next/font ile self-hosted Inter
+  globals.css      Tasarım token'ları, ortak koyu tema
+  fonts.ts         next/font ile self-hosted dört yazı tipi
   sitemap.ts       İki dili hreflang ile eşleyen site haritası
 components/        Sunum bileşenleri, her biri kendi .module.css dosyasıyla
 content/           İçeriğin tek kaynağı — projeler, profil, arayüz metinleri
+lib/kaydirma.ts    Tek requestAnimationFrame döngüsü ve kaydırma yardımcıları
 lib/i18n.ts        Dil tipleri ve çeviri yardımcıları
 scripts/og/        Link önizleme görsellerini üreten betik
 ```

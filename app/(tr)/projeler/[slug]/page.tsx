@@ -1,8 +1,9 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import ProjeDetay from '@/components/ProjeDetay'
-import { PROJELER, projeBul } from '@/content/projeler'
+import { PROJELER, projeBul, siradakiProje } from '@/content/projeler'
 import { PROFIL } from '@/content/profil'
+import { projeAdi } from '@/lib/i18n'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!proje) return {}
 
   return {
-    title: `${proje.ad} — ${PROFIL.ad}`,
+    title: `${projeAdi(proje, 'tr')} — ${PROFIL.ad}`,
     description: proje.ozet.tr,
     alternates: {
       canonical: `/projeler/${slug}`,
@@ -30,5 +31,5 @@ export default async function Sayfa({ params }: Props) {
   const proje = projeBul(slug)
   if (!proje) notFound()
 
-  return <ProjeDetay proje={proje} dil="tr" />
+  return <ProjeDetay proje={proje} siradaki={siradakiProje(slug)} dil="tr" />
 }

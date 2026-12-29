@@ -4,8 +4,6 @@ import { UI } from '@/content/ceviri'
 import { PROFIL, ILETISIM } from '@/content/profil'
 import { t, type Dil } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/site'
-import Ustluk from './Ustluk'
-import Kunye from './Kunye'
 
 /**
  * İki dilin ortak <html>/<body> kabuğu.
@@ -42,9 +40,7 @@ export default function Kok({ dil, children }: { dil: Dil; children: ReactNode }
         <a className="atlaBaglantisi" href="#icerik">
           {t(UI.icerigeGec, dil)}
         </a>
-        <Ustluk dil={dil} />
-        <main id="icerik">{children}</main>
-        <Kunye dil={dil} />
+        {children}
         {/* JSON-LD içeriği tamamen bu dosyadaki sabitlerden gelir, dışarıdan
             veri almaz. Yine de `<` kaçırılıyor: aksi halde ileride bir metne
             "</script>" girerse etiket erkenden kapanır ve kalan JSON sayfaya

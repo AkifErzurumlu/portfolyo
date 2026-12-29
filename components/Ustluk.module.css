@@ -1,83 +1,13 @@
-.ustluk {
-  position: relative;
-  z-index: 30;
-}
-.ic {
-  --u: clamp(0.78px, 0.125313vw, 1.684px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  height: calc(48 * var(--u));
-  position: relative;
-}
-.ic::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 5.5%;
-  right: 5.5%;
-  border-bottom: 1px solid var(--color-line);
-}
-.sag {
-  display: flex;
-  align-items: center;
-  gap: calc(90 * var(--u));
-}
-.gezinme {
-  display: flex;
-  gap: calc(27 * var(--u));
-  font-size: calc(10 * var(--u));
-  font-weight: 700;
-}
-.gezinme a {
-  padding-block: 12px;
-}
-.gezinme a:hover,
-.diller a:hover {
-  color: var(--color-blue);
-}
-.diller {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: calc(10 * var(--u));
-  font-weight: 500;
-  color: var(--color-muted);
-}
-.diller [aria-current] {
-  color: var(--color-blue);
-}
-.ayrac {
-  color: #9caacd;
-}
-@media (max-width: 600px) {
-  .ic {
-    height: 88px;
-    align-items: flex-start;
-    padding-top: 15px;
-  }
-  .sag {
-    display: contents;
-  }
-  .gezinme {
-    position: absolute;
-    left: 20px;
-    bottom: 8px;
-    font-size: 11px;
-    gap: 26px;
-  }
-  .gezinme a {
-    padding: 0;
-  }
-  .diller {
-    position: absolute;
-    right: 20px;
-    top: 19px;
-    font-size: 11px;
-  }
-  .ic::after {
-    left: 20px;
-    right: 20px;
-  }
+.ust{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 4vw;pointer-events:none}
+.ust::before{content:"";position:absolute;inset:0 0 -24px;background:linear-gradient(var(--zemin) 55%,#0c0e1100);z-index:-1}
+.ust>*{pointer-events:auto}
+.ust nav{display:flex;gap:28px;font-size:15px}
+.ust nav a{text-decoration:none;color:var(--soluk);padding:8px 0}
+.ust nav a:hover{color:var(--yazi)}
+.saat{font-family:var(--mono);font-size:13px;letter-spacing:.01em;color:var(--soluk);font-variant-numeric:tabular-nums}
+@media (max-width:860px){
+ .ust{padding:16px 20px}
+ .ana nav{gap:20px}
+ .ust nav a[href="#isler"],.ust nav a[href="#yol"]{display:none}
+ .ust .saat{display:none}
 }
