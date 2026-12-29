@@ -32,17 +32,20 @@ export const PROJELER: readonly Proje[] = [
     yil: '2026',
     oneCikan: true,
     kenarNotu: {
-      tr: '3 kişilik ekip\nbackend + yapay zekâ',
-      en: '3-person team\nbackend + AI',
+      tr: '3 kişiyle başladı\nşimdi tek başıma',
+      en: 'started as a team of 3\nnow solo',
     },
-    tur: { tr: 'Ekip projesi · 3 kişi', en: 'Team project · 3 people' },
+    tur: {
+      tr: 'Üç kişiyle başladı · Ağustos 2026’dan beri bireysel',
+      en: 'Started as a team of three · solo since August 2026',
+    },
     rol: {
       tr: 'Backend & Yapay Zekâ Geliştirici',
       en: 'Backend & AI Developer',
     },
     ozet: {
-      tr: 'Öğrencinin tam olarak hangi kazanımda takıldığını tespit eden, içeriği ona göre uyarlayan eğitim platformu.',
-      en: 'A learning platform that pinpoints exactly which objective a student is stuck on, and adapts its content accordingly.',
+      tr: 'Dershanelerin öğrenci, deneme sınavı ve yoklama takibini tek yerde toplayan, öğrencinin hangi kazanımda takıldığını gösteren eğitim platformu.',
+      en: 'A learning platform that brings a tutoring centre’s students, practice exams and attendance into one place, and shows which objective each student is stuck on.',
     },
     problem: {
       tr: 'Bir öğrenci matematik denemesinden 40 aldığında bu sayı, onun hangi konuda takıldığını söylemez. Öğretmen otuz kişilik bir sınıfta her öğrencinin eksiğini tek tek çıkaramaz; çıkarsa bile ertesi gün yeni bir deneme gelir. Not bir sonuçtur, teşhis değildir.',
@@ -52,27 +55,29 @@ export const PROJELER: readonly Proje[] = [
       tr: [
         'Veri modelini not üzerine değil kazanım üzerine kurdum: her soru bir veya birden çok müfredat kazanımına bağlı, öğrenci cevapları kazanım seviyesinde toplanıyor.',
         'Yapay zekâ asistanına serbest metin ürettirmek yerine function calling verdim — model, öğrencinin gerçek kazanım verisine kendi çağırdığı fonksiyonlar üzerinden erişiyor. Bu, "iyi giden bir öğrenciye kötü gidiyorsun" demesini yapısal olarak engelliyor.',
-        'Her okulun verisi birbirinden yalıtık: multi-tenant kurulum ve rol tabanlı yetkilendirme (RBAC) ile öğretmen, öğrenci ve yönetici farklı kapılardan giriyor.',
+        'Her dershanenin verisi birbirinden yalıtık: multi-tenant kurulum ve rol tabanlı yetkilendirme (RBAC) ile öğrenci, öğretmen, veli, rehber ve yönetici beş ayrı rolle giriyor. Bir kurumun başka kurumun verisini görmesini engelleyen kuralları her sayfada, her rolle deneyen otomatik bir test yazdım; bu test gerçek bir veri sızıntısını yakaladı ve düzelttim.',
+        'Asistan öğrencinin verisinin yanında yüklediği belgelerden de cevap veriyor (RAG). Platform yöneticisi için iki adımlı giriş ekledim; 5.000’den fazla otomatik test GitHub Actions’a bağlı.',
       ],
       en: [
         'I built the data model around learning objectives rather than grades: every question maps to one or more curriculum objectives, and answers aggregate at the objective level.',
         'Instead of letting the AI assistant free-write, I gave it function calling — the model reaches the student’s real objective data through functions it invokes itself. That structurally prevents it from telling a thriving student they are failing.',
-        'Each school’s data is isolated: a multi-tenant setup with role-based access control gives teachers, students and administrators separate doors.',
+        'Each tutoring centre’s data is isolated: a multi-tenant setup with role-based access control (RBAC) gives five roles their own doors: students, teachers, parents, counsellors and administrators. I wrote an automated test that checks, on every page and for every role, that one institution cannot see another’s data; it caught a real data leak, which I fixed.',
+        'The assistant answers from the documents a student uploads as well as from their records (RAG). I added two-step sign-in for the platform administrator, and more than 5,000 automated tests run on GitHub Actions.',
       ],
     },
     benimIsim: {
-      tr: 'Üç kişilik ekipte backend ve yapay zekâ tarafından sorumluyum: veri modeli, REST API, Gemini entegrasyonu ve yetkilendirme katmanı. Arayüz ile operasyon, içerik ve test tarafı ekipteki diğer iki kişide.',
-      en: 'In a three-person team I own the backend and AI side: data model, REST API, Gemini integration and the authorisation layer. The interface and the operations, content and QA side belong to the other two.',
+      tr: 'Mayıs 2026’da üç kişilik bir ekiple başladık; ben backend ve yapay zekâ tarafındaydım: veri modeli, REST API, Gemini entegrasyonu ve yetkilendirme katmanı. Ağustos 2026’dan beri platformu tek başıma geliştiriyorum.',
+      en: 'We started as a team of three in May 2026, with me on the backend and AI side: data model, REST API, Gemini integration and the authorisation layer. Since August 2026 I have been developing the platform on my own.',
     },
     sonuc: {
-      tr: 'Platform kazanım bazlı raporlama ve adaptif içerik önerisi verecek noktaya geldi. Kaynak kod şu an özel; mimari kararların dokümantasyonu herkese açık.',
-      en: 'The platform now delivers objective-level reporting and adaptive content suggestions. The source is currently private; the architecture documentation is public.',
+      tr: 'Platform karnova.me adresinde yayında ve pilot kullanıma hazırlanıyor; pilot henüz başlamadı. Kaynak kod şu an özel; mimari kararların dokümantasyonu herkese açık.',
+      en: 'The platform is live at karnova.me and being prepared for a pilot, which has not started yet. The source is currently private; the architecture documentation is public.',
     },
     ogrenilen: {
       tr: 'Bir dil modelini üretimde güvenilir kılan şey daha iyi bir prompt değil, modelin uyduramayacağı bir veri yolu açmaktır. Serbest metin üretimiyle bir öğrencinin durumu hakkında yanlış cümle kurmasını engelleyemezsiniz; function calling ile modelin cevabı veritabanındaki gerçek kayda bağlanır. Artık tahmin etmiyor, sorguluyor.',
       en: 'What makes a language model trustworthy in production is not a better prompt but a data path it cannot fabricate. Free-form generation gives you no way to stop it from saying something false about a student; with function calling its answer is tied to the actual record in the database. It stopped guessing and started querying.',
     },
-    stack: ['Django 6', 'Python', 'PostgreSQL', 'Google Gemini API', 'REST API', 'RBAC'],
+    stack: ['Django 6', 'Python', 'PostgreSQL', 'Google Gemini API', 'RAG', 'REST API', 'RBAC', 'GitHub Actions'],
     repo: 'https://github.com/AkifErzurumlu/karnova-docs',
     repoNot: {
       tr: 'Kaynak kod özel. Mimari dokümantasyonu açık.',

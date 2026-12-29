@@ -26,8 +26,8 @@ export const HERO = {
   baslikVurgu: { tr: 'ölçülebilir', en: 'measurable' } satisfies Metin,
   baslikSonra: { tr: 'arayüzler kuruyorum.', en: 'interfaces.' } satisfies Metin,
   alt: {
-    tr: 'Topkapı Üniversitesi’nde yazılım mühendisliği okuyorum. Üç kişilik bir ekipte bir eğitim platformunun backend ve yapay zekâ tarafını yazdım; beş kişilik bir Scrum ekibinde frontend’i yönettim. İlgim, bir sistemin doğru çalıştığını nasıl kanıtlayacağın sorusunda yoğunlaşıyor.',
-    en: 'I study software engineering at Topkapı University. In a three-person team I built the backend and AI side of a learning platform; in a five-person Scrum team I led the frontend. My interest centres on one question: how do you prove a system actually works?',
+    tr: 'Topkapı Üniversitesi’nde yazılım mühendisliği okuyorum. Üç kişiyle başladığımız bir eğitim platformunun backend ve yapay zekâ tarafını yazdım, Ağustos 2026’dan beri onu tek başıma geliştiriyorum; beş kişilik bir Scrum ekibinde frontend’i yönettim. İlgim, bir sistemin doğru çalıştığını nasıl kanıtlayacağın sorusunda yoğunlaşıyor.',
+    en: 'I study software engineering at Topkapı University. I built the backend and AI side of a learning platform we started as a team of three, and have developed it on my own since August 2026; in a five-person Scrum team I led the frontend. My interest centres on one question: how do you prove a system actually works?',
   } satisfies Metin,
 } as const
 

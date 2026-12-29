@@ -21,7 +21,7 @@ const copy: Record<string, Record<Dil, Design>> = {
       headline: 'Notun ötesinde, öğrencinin ihtiyacı.',
       problem: 'Bir not, teşhis değildir.',
       contribution:
-        'Veri modeli, REST API, Gemini entegrasyonu ve rol tabanlı yetkilendirme.',
+        'Veri modeli, REST API, Gemini entegrasyonu, RAG ve rol tabanlı yetkilendirme.',
       lesson: 'Artık tahmin etmiyor, sorguluyor.',
       flow: ['Öğrenci cevapları', 'Kazanım analizi', 'İçerik önerisi'],
     },
@@ -29,7 +29,7 @@ const copy: Record<string, Record<Dil, Design>> = {
       headline: 'Beyond a grade, toward a student’s needs.',
       problem: 'A grade is not a diagnosis.',
       contribution:
-        'Data model, REST API, Gemini integration and role-based access.',
+        'Data model, REST API, Gemini integration, RAG and role-based access.',
       lesson: 'It stopped guessing and started querying.',
       flow: ['Student answers', 'Objective analysis', 'Content suggestions'],
     },
@@ -322,8 +322,8 @@ function Contributions({ slug, dil }: { slug: string; dil: Dil }) {
           ],
           [
             'shield',
-            'Okullar arasında veri yalıtımı',
-            'Multi-tenant kurulum ve rol tabanlı yetkilendirme.',
+            'Kurumlar arasında veri yalıtımı',
+            'Multi-tenant kurulum, beş rollü yetkilendirme ve bunu her sayfada deneyen otomatik test.',
           ],
         ]
       : [
@@ -339,8 +339,8 @@ function Contributions({ slug, dil }: { slug: string; dil: Dil }) {
           ],
           [
             'shield',
-            'Data isolation between schools',
-            'Multi-tenant architecture and role-based access control.',
+            'Data isolation between institutions',
+            'Multi-tenant setup, five-role access control and an automated test that checks it on every page.',
           ],
         ],
     'web-kutuphane': tr
@@ -923,8 +923,8 @@ export default function ProjeDetay({ proje, dil }: { proje: Proje; dil: Dil }) {
   const metaScope =
     proje.slug === 'karnova'
       ? tr
-        ? '3 kişi'
-        : '3 people'
+        ? '3 kişiyle başladı, şimdi bireysel'
+        : 'Started with 3, now solo'
       : proje.slug === 'smartscheduler'
         ? tr
           ? '5 kişi · Scrum'
