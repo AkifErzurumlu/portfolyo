@@ -106,6 +106,6 @@ export const FORM_ANAHTARI = '08d0711f-798e-45e2-9c86-392aef51269f'
 export const FORM_UC_NOKTASI = 'https://api.web3forms.com/submit'
 
 export const CV = {
-  tr: '/cv/EminAkifErzurumlu_CV_FullStack_TR.pdf',
+  tr: '/cv/EminAkifErzurumlu_CV_Staj_TR.pdf',
   en: '/cv/EminAkifErzurumlu_CV_FullStack_EN.pdf',
 } as const satisfies Record<'tr' | 'en', string>

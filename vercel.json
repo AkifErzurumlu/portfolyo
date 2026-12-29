@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/cv/EminAkifErzurumlu_CV_FullStack_TR.pdf",
+      "destination": "/cv/EminAkifErzurumlu_CV_Staj_TR.pdf",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
