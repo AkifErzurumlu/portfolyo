@@ -1,5 +1,10 @@
+/* Yazı tipi inene kadar görünen yedekler; ölçüler yerleşim kaymasın diye ayarlı. */
+@font-face{font-family:'ekran yedek';src:local('Arial');ascent-override:88.21%;descent-override:25.61%;line-gap-override:0%;size-adjust:105.43%}
+@font-face{font-family:'govde yedek';src:local('Arial');ascent-override:99.07%;descent-override:30.02%;line-gap-override:0%;size-adjust:100.94%}
+@font-face{font-family:'serif yedek';src:local('Times New Roman');ascent-override:117.94%;descent-override:36.93%;line-gap-override:0%;size-adjust:83.94%}
+@font-face{font-family:'mono yedek';src:local('Arial');ascent-override:75.79%;descent-override:22.29%;line-gap-override:0%;size-adjust:134.59%}
 :root{--zemin:#0c0e11;--panel:#14171c;--panel2:#1b1f26;--cizgi:#272c34;--yazi:#eceae4;--soluk:#a2a6ad;--kehribar:#ffb547;--kirmizi:#ff7a66;--yesil:#7fd6a4;
- --ekran:var(--font-ekran),system-ui,sans-serif;--govde:var(--font-govde),system-ui,sans-serif;--mono:var(--font-mono),ui-monospace,monospace;--serif:var(--font-serif),serif}
+ --ekran:var(--font-ekran),var(--font-ekran-ext),'ekran yedek',system-ui,sans-serif;--govde:var(--font-govde),var(--font-govde-ext),'govde yedek',system-ui,sans-serif;--mono:var(--font-mono),var(--font-mono-ext),'mono yedek',ui-monospace,monospace;--serif:var(--font-serif),var(--font-serif-ext),'serif yedek',serif}
 html,body{margin:0;background:var(--zemin);color:var(--yazi);overflow-x:clip}
 body{font-family:var(--govde);-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
