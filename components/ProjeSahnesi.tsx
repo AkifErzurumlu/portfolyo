@@ -31,9 +31,16 @@ export default function ProjeSahnesi({ dil }: { dil: Dil }) {
         return
       }
       // Bölümün kutusu değil son çocuğu ölçülür, yoksa ölçüm kendini büyütür
-      const boylar = bolumler.map((b) => {
+      // Sayaç son değeriyle ölçülür: "0" açıklamanın yanına sığar, "5.000+" onu alt satıra iter
+      const boylar = bolumler.map((b, i) => {
         const son = b.lastElementChild as HTMLElement
-        return son.offsetTop + son.offsetHeight
+        const sayi = son.querySelector('b')!
+        const simdiki = sayi.textContent
+        const proje = SAHNE[i]!
+        sayi.textContent = proje.sayiYaz(proje.sayi, dil)
+        const boy = son.offsetTop + son.offsetHeight
+        sayi.textContent = simdiki
+        return boy
       })
       kutu.style.height = `${Math.max(...boylar) + 8}px`
     }
@@ -47,7 +54,7 @@ export default function ProjeSahnesi({ dil }: { dil: Dil }) {
       gozcu.disconnect()
       removeEventListener('resize', olc)
     }
-  }, [])
+  }, [dil])
 
   // Her proje sahnenin 1/6'sı. Projenin kendi ilerlemesi q (0–1):
   // 0.00–0.12  başlık gelir, sağdaki pano aşağıdan yukarı açılır

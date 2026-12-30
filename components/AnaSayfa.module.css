@@ -175,7 +175,8 @@
  .vurus .soru{font-size:17px}
  .vurus p{font-size:14px;line-height:1.42}
  .kanit b{font-size:40px}
- .kanit{gap:10px}
+ .kanit{gap:10px;flex-wrap:nowrap}
+ .kanit b{white-space:nowrap}
  .kanit span{font-size:13px;line-height:1.35}
  .oku{margin-top:8px;font-size:13.5px}
  .sahne__pin{grid-template-rows:auto minmax(170px,1fr)}
@@ -205,9 +206,26 @@
 /* Kısa telefonlar: "Yaptığım" detay sayfasında, panel görünür kalsın */
 @media (max-width:860px) and (max-height:720px){
  .bolum .vurus:nth-of-type(2){display:none}
- .kn{grid-template-rows:minmax(0,1fr)}
- .kn__asis{display:none}
- .kn__kaz{gap:3px}
+}
+/* Çok kısa ekranlar (iPhone SE): boşluklar daralır, pano ekranın altından kesilmesin */
+@media (max-width:860px) and (max-height:600px){
+ .sahne__pin{gap:4px;padding-top:64px}
+ .vurus{margin-top:8px}
+}
+/* Karnova panosu: yer telefon boyuna değil panonun kendi yüksekliğine göre dağıtılır.
+   Asistan kutusu listeyle birlikte sığmıyorsa gizlenir, pano çok kısaysa liste sıkışır. */
+@media (max-width:860px){
+ .pano__ic{container-type:size}
+ @container (max-height:295px) or ((max-width:300px) and (max-height:350px)){
+  .kn{grid-template-rows:minmax(0,1fr)}
+  .kn__asis{display:none}
+ }
+ @container (max-height:215px){
+  .kn{padding:6px;gap:6px}
+  .kn__not,.kn__kaz{padding:4px 8px}
+  .kn__kaz{gap:3px;line-height:1.15}
+  .kn__kaz .cubuk{height:5px;margin-top:3px}
+ }
 }
 @media (prefers-reduced-motion:reduce){
  .ad .harf,.giris__alt{animation:none}
